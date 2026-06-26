@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tamil Asian Groceries - Marketplace</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-btn">Menu</button>
+    <div class="brand">
+      <div class="brand-main">TAMIL <span>GROCERIES</span></div>
+      <div class="brand-sub">FOOD & ASIAN GROCERY</div>
+    </div>
+    <button class="cart-btn" onclick="openCart()">Cart <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Search rice, spices, beans, sauce and more..." />
+      <button onclick="renderMenu()">Search</button>
+    </section>
+
+    <section class="hero">
+      <div>
+        <p class="tag">Collection • Delivery • WhatsApp order</p>
+        <h1>Tamil & Asian groceries made simple</h1>
+        <p>Shop everyday grocery items online. We confirm delivery time and any delivery charge by WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="section-title">
+      <h2>Shop by Section</h2>
+      <p>Choose one of the four main sections.</p>
+    </section>
+    <section class="department-grid" id="departmentGrid"></section>
+
+    <section class="section-title">
+      <h2 id="currentDepartmentTitle">All Sections</h2>
+      <p>Ready food, groceries, fresh produce, meat, fish and frozen food.</p>
+    </section>
+
+    <section class="products-head">
+      <h2>All Products</h2>
+      <select id="categoryFilter"><option>All</option></select>
+    </section>
+    <section class="product-grid" id="menuGrid"></section>
+
+    <section class="request-box">
+      <h2>Can't find what you need?</h2>
+      <p>Type the item name and add it to cart. Price can be confirmed on WhatsApp.</p>
+      <input id="requestName" placeholder="Example: MTR Rava Idli Mix" />
+      <button onclick="addRequest()">Add Request to Cart</button>
+      <a class="contact-btn" href="https://wa.me/" target="_blank">Contact Us on WhatsApp</a>
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button onclick="closeCart()">X</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="summary">
+      <p>Subtotal: <b>£<span id="cartTotal">0.00</span></b></p>
+      <p class="points">You will earn loyalty points</p>
+    </div>
+
+    <div class="checkout">
+      <h3>Checkout</h3>
+      <label><input type="radio" name="orderType" value="Collection" checked /> Collection</label>
+      <label><input type="radio" name="orderType" value="Delivery" /> Delivery</label>
+      <div class="info-box">
+        <b>Collection / Delivery Information</b><br />
+        Delivery charge may apply. We will confirm your collection or delivery time via WhatsApp.
+      </div>
+      <input id="customerName" placeholder="Customer name" />
+      <input id="customerPhone" placeholder="Customer WhatsApp number" />
+      <textarea id="address" placeholder="Full delivery address or collection time"></textarea>
+      <div class="payment-box">
+        <h4>Payment Method</h4>
+        <p>No online payment. Pay by cash/card/bank transfer on collection or delivery.</p>
+      </div>
+      <textarea id="notes" placeholder="Customer notes optional"></textarea>
+      <button class="whatsapp-btn" onclick="sendWhatsAppOrder()">Send Order to WhatsApp</button>
+    </div>
+  </aside>
+
+  <div id="productModal" class="product-modal" onclick="closeProductModal(event)">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeProductModal()">X</button>
+      <img id="modalImage" src="" alt="Product image">
+      <div class="modal-info">
+        <span id="modalCategory" class="chip"></span>
+        <h2 id="modalName"></h2>
+        <p id="modalBrand" class="modal-brand"></p>
+        <p id="modalDescription"></p>
+        <p id="modalStock" class="modal-stock"></p>
+        <div id="modalPrice" class="price"></div>
+        <div class="modal-qty">
+          <button onclick="changeModalQty(-1)">−</button>
+          <span id="modalQty">1</span>
+          <button onclick="changeModalQty(1)">+</button>
+        </div>
+        <button id="modalAddBtn" class="whatsapp-btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">Home</button>
+    <button onclick="document.getElementById('menuGrid').scrollIntoView({behavior:'smooth'})">Products</button>
+    <button onclick="openCart()">Cart</button>
+  </nav>
+
+  <script src="store.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

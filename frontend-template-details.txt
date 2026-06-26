@@ -1,0 +1,229 @@
+FRONTEND TEMPLATE DETAILS - TAMIL ASIAN MARKETPLACE
+
+MAIN DESIGN STYLE
+- Modern UK Asian marketplace
+- Mobile-first responsive design
+- Clean white/light background
+- Dark navy header
+- Yellow and green action colors
+- Big clear product images
+- Simple Tamil/Asian grocery feeling, not too luxury
+
+BRAND / COLOR STYLE
+- Navy: #071d49
+- Yellow: #ffca28
+- Green: #0c8f3f
+- WhatsApp Green: #25d366
+- Background: #f6f7fb
+- Danger / Red: #b12704
+
+MAIN FRONTEND PAGES / SECTIONS
+
+1. HOME PAGE
+Required elements:
+- Top header with logo
+- Search bar
+- Cart button
+- Hero banner
+- 4 main section cards:
+  1. Ready Food
+  2. Groceries
+  3. Fresh Fruit & Veg
+  4. Meat, Fish & Frozen
+- Featured / most ordered products section
+- Offers section
+- "Can't find item?" request box
+
+2. PRODUCTS AREA
+Required elements:
+- Product grid
+- Search function
+- Category filter
+- Section / department filter
+- Product cards
+
+Each product card should show:
+- Product image
+- Product name
+- Section / department
+- Category
+- Price
+- Stock status
+- Add button
+
+Important product card behaviour:
+- First show "Add" button
+- When customer clicks Add, it changes to minus / quantity / plus
+- Example: Add becomes: - 1 +
+- Plus increases quantity
+- Minus reduces quantity
+- If quantity becomes 0, show Add button again
+- Quantity must update cart immediately
+- Out of stock product cannot be added
+
+3. PRODUCT DETAILS POPUP
+When customer clicks product image/name/details, show popup with:
+- Large product image
+- Product name
+- Section / department
+- Category
+- Brand / supplier
+- Description
+- Price
+- Stock quantity / stock status
+- Quantity selector: - 1 +
+- Add to cart button
+
+4. CART / CHECKOUT DRAWER
+Cart should slide out from the right side.
+
+Cart item should show:
+- Product image thumbnail
+- Product name
+- Category
+- Quantity minus / plus controls
+- Item total price
+- Remove button
+
+Checkout should include:
+- Subtotal
+- Delivery or Collection option
+- Customer name
+- WhatsApp number
+- Address or collection time
+- Customer notes
+- Payment note: Pay on delivery / collection
+- Send order to WhatsApp button
+
+5. MOBILE BOTTOM NAVIGATION
+Mobile bottom nav should include:
+- Home
+- Products
+- Cart
+
+MAIN 4 BUSINESS SECTIONS
+
+1. READY FOOD
+Meaning:
+- Restaurant food
+- Fresh cooked food
+- Ready to eat meals
+- Cooked fresh and delivered to customer
+
+Examples:
+- Biryani
+- Fried rice
+- Curry meals
+- Short eats
+- Fresh cooked meals
+
+2. GROCERIES
+Meaning:
+- Normal grocery items
+- Food products
+- Drinks
+- Cleaning items
+- Household items
+
+Examples:
+- Rice
+- Flour
+- Oil
+- Spices
+- Lentils
+- Sauces
+- Drinks
+- Snacks
+- Cleaning liquid
+- Tissue
+
+3. FRESH FRUIT & VEG
+Meaning:
+- Fresh vegetables
+- Fresh fruits
+- Fresh herbs
+
+Examples:
+- Banana
+- Tomato
+- Onion
+- Potato
+- Coriander
+- Curry leaves
+- Green chilli
+
+4. MEAT, FISH & FROZEN
+Meaning:
+- Fresh meat
+- Fresh fish
+- Frozen meat
+- Frozen fish
+- Frozen foods
+
+Examples:
+- Chicken
+- Mutton
+- Fish
+- Prawns
+- Frozen paratha
+- Frozen fish
+- Frozen meat
+
+PRODUCT DATA FIELDS NEEDED
+Each product should support these fields:
+
+{
+  id: unique product id,
+  department: "Ready Food" OR "Groceries" OR "Fresh Fruit & Veg" OR "Meat, Fish & Frozen",
+  name: product name,
+  category: product category,
+  brand: brand or supplier name,
+  description: product description,
+  price: selling price,
+  cost: cost price for profit calculation,
+  stock: stock quantity,
+  status: "in_stock" OR "out_of_stock",
+  featured: true or false,
+  image: product image URL
+}
+
+IMPORTANT USER EXPERIENCE RULES
+- Website must be easy for normal customers to use
+- Product images should be clear
+- Cart must show product images
+- Add button should turn into plus/minus quantity control
+- Plus/minus should update cart immediately
+- Checkout should be simple
+- No online payment needed
+- Payment is on delivery or collection
+- Order should be sent by WhatsApp
+- Website should work well on mobile phones
+
+ADMIN FRONTEND EXPECTATION
+Admin should support:
+- Add product
+- Edit product
+- Delete product
+- Change product image URL
+- Change price
+- Change cost price
+- Change stock quantity
+- Mark in stock / out of stock
+- Choose section / department
+- Choose category
+- Add brand / supplier
+- Add description
+- View orders
+- Update order status
+- View daily sales
+- View weekly sales
+- View profit
+- View low stock
+- Export orders CSV
+
+NOTES FOR TEMPLATE DESIGNER
+- Make the template clean and professional
+- Do not make it too complicated
+- It should look like a modern UK Asian grocery marketplace
+- It should support restaurant food and grocery in one website
+- The structure must be ready for backend/database connection later
